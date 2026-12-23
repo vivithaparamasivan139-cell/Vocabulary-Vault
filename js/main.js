@@ -46,3 +46,11 @@ ui.btnMute.addEventListener("click", () => {
 });
 
 game.start();
+
+window.addEventListener("keydown", (e) => {
+  if (e.code !== "Enter" && e.code !== "Space") return;
+  if (game.state === "menu") game.startNewGame();
+  else if (game.state === "levelComplete") game.loadLevel(game.currentLevel + 1);
+  else if (game.state === "gameOver") game.loadLevel(game.currentLevel);
+  else if (game.state === "victory") game.startNewGame();
+});
