@@ -40,3 +40,28 @@ export function drawVaultBackground(ctx, levelMeta) {
   ctx.textAlign = "right";
   ctx.fillText(levelMeta.subtitle, CANVAS_WIDTH - 24, 29);
 }
+
+export function drawToast(ctx, toast) {
+  if (!toast || toast.timer <= 0) return;
+
+  ctx.save();
+  ctx.globalAlpha = Math.min(1, toast.timer * 2);
+  ctx.font = "bold 14px Segoe UI, sans-serif";
+  const w = ctx.measureText(toast.text).width + 28;
+  const x = (CANVAS_WIDTH - w) / 2;
+  const y = CANVAS_HEIGHT - 54;
+
+  ctx.fillStyle = "rgba(15, 23, 42, 0.94)";
+  ctx.strokeStyle = toast.color || "#38bdf8";
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.roundRect(x, y, w, 32, 8);
+  ctx.fill();
+  ctx.stroke();
+
+  ctx.fillStyle = toast.color || "#f8fafc";
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.fillText(toast.text, CANVAS_WIDTH / 2, y + 16);
+  ctx.restore();
+}
