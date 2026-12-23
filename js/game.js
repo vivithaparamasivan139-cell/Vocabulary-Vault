@@ -108,6 +108,11 @@ export class Game {
     }
 
     this.player.update(dt, this.input);
+    if (this.player.carriedOrb && (this.input.isDown("KeyX") || this.input.isDown("Escape"))) {
+      this.player.carriedOrb.collected = false;
+      this.showToast(`Dropped "${this.player.carriedOrb.word}"`, "#94a3b8");
+      this.player.carriedOrb = null;
+    }
     this.levelData.orbs.forEach((o) => o.update(dt));
     this.levelData.pedestals.forEach((p) => p.update(dt));
     this.levelData.blockers.forEach((b) => b.update(dt));
