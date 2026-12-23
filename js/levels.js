@@ -37,6 +37,28 @@ export function buildLevel(levelNumber) {
       orbs.push(new WordOrb(idx, item.word, item.meaning, orbSpots[idx].x, orbSpots[idx].y));
       pedestals.push(new MeaningPedestal(idx, item.meaning, pedSpots[idx].x, pedSpots[idx].y));
     });
+  } else if (levelNumber === 2) {
+    // Level 2: Moving blockers + tighter timing
+    const orbSpots = [
+      { x: 130, y: 120 },
+      { x: 130, y: 240 },
+      { x: 130, y: 360 },
+      { x: 130, y: 480 }
+    ];
+    const pedSpots = shuffle([
+      { x: 660, y: 100 },
+      { x: 660, y: 215 },
+      { x: 660, y: 330 },
+      { x: 660, y: 445 }
+    ]);
+
+    pairs.forEach((item, idx) => {
+      orbs.push(new WordOrb(idx, item.word, item.meaning, orbSpots[idx].x, orbSpots[idx].y));
+      pedestals.push(new MeaningPedestal(idx, item.meaning, pedSpots[idx].x, pedSpots[idx].y));
+    });
+
+    blockers.push(new MovingBlocker(330, 90, 26, 84, 0, meta.blockerSpeed, 300, 360, 70, 520));
+    blockers.push(new MovingBlocker(520, 400, 26, 84, 0, -meta.blockerSpeed, 500, 560, 70, 520));
   }
 
   return {
