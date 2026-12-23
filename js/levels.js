@@ -59,6 +59,33 @@ export function buildLevel(levelNumber) {
 
     blockers.push(new MovingBlocker(330, 90, 26, 84, 0, meta.blockerSpeed, 300, 360, 70, 520));
     blockers.push(new MovingBlocker(520, 400, 26, 84, 0, -meta.blockerSpeed, 500, 560, 70, 520));
+  } else if (levelNumber === 3) {
+    // Level 3: Decoy pedestals + faster patrol blockers
+    const orbSpots = [
+      { x: 110, y: 120 },
+      { x: 110, y: 240 },
+      { x: 110, y: 360 },
+      { x: 110, y: 480 }
+    ];
+    const pedSpots = shuffle([
+      { x: 670, y: 80 },
+      { x: 670, y: 170 },
+      { x: 670, y: 260 },
+      { x: 670, y: 350 },
+      { x: 670, y: 440 }
+    ]);
+
+    pairs.forEach((item, idx) => {
+      orbs.push(new WordOrb(idx, item.word, item.meaning, orbSpots[idx].x, orbSpots[idx].y));
+      pedestals.push(new MeaningPedestal(idx, item.meaning, pedSpots[idx].x, pedSpots[idx].y));
+    });
+
+    // Add 1 decoy pedestal
+    pedestals.push(new MeaningPedestal(-1, DECOY_MEANINGS[0], pedSpots[4].x, pedSpots[4].y, true));
+
+    blockers.push(new MovingBlocker(300, 100, 28, 78, 0, meta.blockerSpeed, 280, 340, 65, 535));
+    blockers.push(new MovingBlocker(450, 420, 28, 78, 0, -meta.blockerSpeed, 430, 490, 65, 535));
+    blockers.push(new MovingBlocker(240, 280, 78, 26, meta.blockerSpeed * 0.85, 0, 200, 600, 260, 320));
   }
 
   return {
