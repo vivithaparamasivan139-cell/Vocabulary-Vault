@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vocabulary Vault — Match Words to Unlock Treasure</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="game-shell">
+    <header class="hud-bar">
+      <div class="hud-group">
+        <span class="hud-pill" id="hudLevel">Level 1 / 4</span>
+        <span class="hud-pill" id="hudMatches">Rooms: 0 / 3</span>
+      </div>
+      <div class="hud-group">
+        <span class="hud-pill hud-score" id="hudScore">Score: 0</span>
+        <span class="hud-pill hud-streak" id="hudStreak">Streak: 0x</span>
+        <span class="hud-pill hud-timer" id="hudTimer">Time: ∞</span>
+      </div>
+      <div class="hud-group">
+        <button class="hud-btn" id="btnMute" title="Toggle Sound">🔊</button>
+        <button class="hud-btn" id="btnRestart" title="Restart Level">↻ Restart</button>
+      </div>
+    </header>
+
+    <main class="canvas-wrap">
+      <canvas id="gameCanvas" width="900" height="580"></canvas>
+
+      <div class="overlay" id="menuOverlay">
+        <div class="modal">
+          <div class="modal-badge">EDUCATIONAL • 2D VAULT</div>
+          <h1>Vocabulary Vault</h1>
+          <p class="modal-desc">
+            Collect glowing <strong>Word Orbs</strong> and carry them to their matching
+            <strong>Meaning Pedestals</strong> to unlock the treasure rooms!
+          </p>
+          <div class="controls-box">
+            <span><strong>Move:</strong> WASD or Arrow Keys</span>
+            <span><strong>Tip:</strong> Avoid moving blockers in Levels 2–4</span>
+          </div>
+          <div class="highscore-line" id="menuHighScore">Best Score: 0</div>
+          <button class="primary-btn" id="btnStart">Enter the Vault</button>
+        </div>
+      </div>
+
+      <div class="overlay hidden" id="levelCompleteOverlay">
+        <div class="modal">
+          <div class="modal-badge success">TREASURE UNLOCKED</div>
+          <h2 id="levelCompleteTitle">Level 1 Complete!</h2>
+          <p class="modal-desc" id="levelCompleteDesc">All treasure rooms opened.</p>
+          <button class="primary-btn" id="btnNextLevel">Next Level →</button>
+        </div>
+      </div>
+
+      <div class="overlay hidden" id="gameOverOverlay">
+        <div class="modal">
+          <div class="modal-badge danger">VAULT SEALED</div>
+          <h2 id="gameOverTitle">Time's Up!</h2>
+          <p class="modal-desc" id="gameOverDesc">The vault doors closed before you matched all words.</p>
+          <button class="primary-btn" id="btnRetry">Try Again</button>
+        </div>
+      </div>
+
+      <div class="overlay hidden" id="victoryOverlay">
+        <div class="modal">
+          <div class="modal-badge gold">GRAND MASTER</div>
+          <h2>All 4 Vaults Conquered!</h2>
+          <p class="modal-desc" id="victoryStats">Final Score: 0</p>
+          <button class="primary-btn" id="btnPlayAgain">Play Again</button>
+        </div>
+      </div>
+    </main>
+
+    <footer class="footer-hint">
+      <span>Move: <strong>WASD / Arrows</strong> • Carry 1 word at a time to its matching meaning pedestal • 4 Levels</span>
+    </footer>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
