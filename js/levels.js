@@ -86,6 +86,37 @@ export function buildLevel(levelNumber) {
     blockers.push(new MovingBlocker(300, 100, 28, 78, 0, meta.blockerSpeed, 280, 340, 65, 535));
     blockers.push(new MovingBlocker(450, 420, 28, 78, 0, -meta.blockerSpeed, 430, 490, 65, 535));
     blockers.push(new MovingBlocker(240, 280, 78, 26, meta.blockerSpeed * 0.85, 0, 200, 600, 260, 320));
+  } else if (levelNumber === 4) {
+    // Level 4: Grand Master Vault — 5 words, 2 decoys, cross-patrol blockers
+    const orbSpots = [
+      { x: 105, y: 100 },
+      { x: 105, y: 195 },
+      { x: 105, y: 290 },
+      { x: 105, y: 385 },
+      { x: 105, y: 480 }
+    ];
+    const pedSpots = shuffle([
+      { x: 675, y: 68 },
+      { x: 675, y: 145 },
+      { x: 675, y: 222 },
+      { x: 675, y: 299 },
+      { x: 675, y: 376 },
+      { x: 675, y: 453 },
+      { x: 500, y: 68 }
+    ]);
+
+    pairs.forEach((item, idx) => {
+      orbs.push(new WordOrb(idx, item.word, item.meaning, orbSpots[idx].x, orbSpots[idx].y));
+      pedestals.push(new MeaningPedestal(idx, item.meaning, pedSpots[idx].x, pedSpots[idx].y));
+    });
+
+    pedestals.push(new MeaningPedestal(-1, DECOY_MEANINGS[1], pedSpots[5].x, pedSpots[5].y, true));
+    pedestals.push(new MeaningPedestal(-2, DECOY_MEANINGS[2], pedSpots[6].x, pedSpots[6].y, true));
+
+    blockers.push(new MovingBlocker(280, 90, 28, 80, 0, meta.blockerSpeed, 260, 320, 65, 535));
+    blockers.push(new MovingBlocker(420, 420, 28, 80, 0, -meta.blockerSpeed, 400, 460, 65, 535));
+    blockers.push(new MovingBlocker(560, 180, 28, 80, 0, meta.blockerSpeed * 0.9, 540, 600, 140, 535));
+    blockers.push(new MovingBlocker(220, 300, 82, 26, meta.blockerSpeed * 0.95, 0, 190, 620, 280, 340));
   }
 
   return {
