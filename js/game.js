@@ -81,6 +81,7 @@ export class Game {
     this.ui.hudStreak.textContent = `Streak: ${this.streak}x`;
     this.ui.hudTimer.textContent =
       this.timeLeft === null ? "Time: ∞" : `Time: ${Math.ceil(this.timeLeft)}s`;
+    this.ui.hudTimer.classList.toggle("low-time", this.timeLeft !== null && this.timeLeft <= 15);
   }
 
   _loop(now) {
