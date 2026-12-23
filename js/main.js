@@ -54,3 +54,13 @@ window.addEventListener("keydown", (e) => {
   else if (game.state === "gameOver") game.loadLevel(game.currentLevel);
   else if (game.state === "victory") game.startNewGame();
 });
+
+document.querySelectorAll(".level-chip").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    const lvl = Number(btn.dataset.level);
+    game.score = 0;
+    game.streak = 0;
+    game.bestStreak = 0;
+    game.loadLevel(lvl);
+  });
+});
